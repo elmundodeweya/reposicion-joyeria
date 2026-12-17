@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reposición de joyería</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Reposición de joyería</h1>
+    <p>Calcula qué joyas pedir, cuántas unidades y cuánto costará. Los datos de ejemplo son ficticios.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-inventario">
+      <div class="encabezado">
+        <h2 id="titulo-inventario">Inventario</h2>
+        <button type="button" class="secundario" id="restaurar">Restaurar ejemplo</button>
+      </div>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Joya</th>
+              <th class="num">Stock</th>
+              <th class="num">Venta diaria</th>
+              <th class="num">Entrega (días)</th>
+              <th class="num">Seguridad</th>
+              <th class="num">Costo</th>
+              <th><span class="oculto">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody id="inventario"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Agregar joya</h2>
+      <form id="formulario" novalidate>
+        <div class="campo ancho">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" maxlength="60" autocomplete="off" aria-describedby="error-nombre">
+          <p class="error" id="error-nombre"></p>
+        </div>
+        <div class="campo">
+          <label for="stock">Stock actual</label>
+          <input id="stock" name="stock" type="number" min="0" step="1" aria-describedby="error-stock">
+          <p class="error" id="error-stock"></p>
+        </div>
+        <div class="campo">
+          <label for="venta">Venta diaria</label>
+          <input id="venta" name="venta" type="number" min="0" step="any" aria-describedby="error-venta">
+          <p class="error" id="error-venta"></p>
+        </div>
+        <div class="campo">
+          <label for="entrega">Días de entrega</label>
+          <input id="entrega" name="entrega" type="number" min="0" step="1" aria-describedby="error-entrega">
+          <p class="error" id="error-entrega"></p>
+        </div>
+        <div class="campo">
+          <label for="seguridad">Stock de seguridad</label>
+          <input id="seguridad" name="seguridad" type="number" min="0" step="1" aria-describedby="error-seguridad">
+          <p class="error" id="error-seguridad"></p>
+        </div>
+        <div class="campo">
+          <label for="costo">Costo por unidad ($)</label>
+          <input id="costo" name="costo" type="number" min="0.01" step="any" aria-describedby="error-costo">
+          <p class="error" id="error-costo"></p>
+        </div>
+        <div class="acciones ancho">
+          <button type="submit" id="guardar">Agregar joya</button>
+          <button type="button" class="secundario" id="cancelar" hidden>Cancelar edición</button>
+          <p id="aviso" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Pedido sugerido</h2>
+      <form id="calculo" novalidate>
+        <div class="campo">
+          <label for="cobertura">Días de venta por cubrir</label>
+          <input id="cobertura" type="number" min="1" max="365" step="1" value="15" aria-describedby="error-cobertura">
+        </div>
+        <div class="campo">
+          <label for="presupuesto">Presupuesto máximo ($)</label>
+          <input id="presupuesto" type="number" min="0.01" step="any" placeholder="Sin límite" aria-describedby="error-presupuesto">
+        </div>
+        <button type="submit">Calcular reposición</button>
+        <p class="error" id="error-cobertura" role="alert"></p>
+        <p class="error" id="error-presupuesto" role="alert"></p>
+      </form>
+      <p id="pendiente">Presiona «Calcular reposición» para ver el pedido.</p>
+      <div id="resultado" hidden>
+        <p id="resumen" role="status"></p>
+        <p id="detalle-presupuesto"></p>
+        <div class="tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Estado</th>
+                <th>Joya</th>
+                <th class="num">Stock alcanza para</th>
+                <th class="num">Pedir</th>
+                <th class="num" id="columna-sin-pedir">Sin pedir</th>
+                <th class="num">Costo del pedido</th>
+              </tr>
+            </thead>
+            <tbody id="filas-resultado"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Cómo se calcula</summary>
+          <p>Se pide una joya cuando su stock no supera el punto de reposición: venta diaria × días de entrega + stock de seguridad.</p>
+          <p>Cantidad = venta diaria × (días de entrega + días por cubrir) + stock de seguridad − stock actual.</p>
+          <p>Con presupuesto máximo, el dinero se asigna primero a las joyas que se agotarán antes. Si no alcanza para toda la cantidad, se piden las unidades que se puedan pagar.</p>
+          <p><strong>Urgente:</strong> se agota antes de que llegue el pedido, o justo ese día. <strong>Pedir pronto:</strong> ya llegó al punto de reposición. <strong>Suficiente:</strong> no hace falta pedir.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="datos.js"></script>
+  <script src="calculo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
